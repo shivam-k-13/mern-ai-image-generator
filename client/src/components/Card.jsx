@@ -1,29 +1,37 @@
-import React from 'react';
+import React from "react";
+import { download } from "../assets";
+import { downloadImage } from "../utils";
 
-import { download } from '../assets';
-import { downloadImage } from '../utils';
+const Card = ({ _id, name, prompt, photo }) => {
+  return (
+    <div className="bg-[#18181b] border border-gray-800 rounded-xl overflow-hidden shadow-xl hover:-translate-y-1 hover:shadow-2xl transition-transform duration-200">
 
-const Card = ({ _id, name, prompt, photo }) => (
-  <div className="rounded-xl group relative shadow-card hover:shadow-cardhover card">
-    <img
-      className="w-full h-auto object-cover rounded-xl"
-      src={photo}
-      alt={prompt}
-    />
-    <div className="group-hover:flex flex-col max-h-[94.5%] hidden absolute bottom-0 left-0 right-0 bg-[#10131f] m-2 p-4 rounded-md">
-      <p className="text-white text-sm overflow-y-auto prompt">{prompt}</p>
+      <img
+        src={photo}
+        alt={prompt}
+        className="w-full h-64 object-cover"
+      />
 
-      <div className="mt-5 flex justify-between items-center gap-2">
-        <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-full object-cover bg-green-700 flex justify-center items-center text-white text-xs font-bold">{name[0]}</div>
-          <p className="text-white text-sm">{name}</p>
+      <div className="p-4">
+        <p className="text-gray-300 text-sm line-clamp-3 mb-3">{prompt}</p>
+
+        <div className="flex justify-between items-center">
+          
+          <span className="flex items-center gap-2">
+            <span className="w-8 h-8 rounded-full bg-gradient-to-br from-yellow-400 to-pink-400 flex items-center justify-center text-black font-bold">
+              {name?.[0]?.toUpperCase()}
+            </span>
+            <span className="text-gray-400 text-sm">{name}</span>
+          </span>
+
+          <button onClick={() => downloadImage(_id, photo)}>
+            <img src={download} alt="download" className="w-5 invert opacity-75 hover:opacity-100" />
+          </button>
+
         </div>
-        <button type="button" onClick={() => downloadImage(_id, photo)} className="outline-none bg-transparent border-none">
-          <img src={download} alt="download" className="w-6 h-6 object-contain invert" />
-        </button>
       </div>
     </div>
-  </div>
-);
+  );
+};
 
 export default Card;

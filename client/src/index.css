@@ -21,3 +21,127 @@
   background-color: #666e75;
   border-radius: 5px;
 }
+
+:root {
+  --bg: #1a1a1d;
+  --textPrimary: #ffffff;
+  --card: #222226;
+  --border: #33333a;
+  --inputBg: #2c2c31;
+  --accentYellow: #facc15;
+  --accentPink: #f9a8d4;
+  --accentBlue: #68a0ff;
+}
+
+/* Light theme */
+.light {
+  --bg: #f5f0e6;
+  --textPrimary: #1a1a1d;
+  --card: #ffffff;
+  --border: #e6dfd3;
+  --inputBg: #ffffff;
+}
+
+/* Apply variables */
+body {
+  background: var(--bg);
+  color: var(--textPrimary);
+}
+
+.bg-card {
+  background: var(--card);
+}
+
+.border-borderColor {
+  border-color: var(--border);
+}
+
+.bg-inputBg {
+  background: var(--inputBg);
+}
+
+.text-textPrimary {
+  color: var(--textPrimary);
+}
+
+.bg-accentYellow {
+  background: var(--accentYellow);
+}
+
+.bg-accentPink {
+  background: var(--accentPink);
+}
+
+.bg-accentBlue {
+  background: var(--accentBlue);
+}
+
+:root {
+  /* DARK THEME (default) */
+  --bg: #111115;
+  --textPrimary: #ffffff;
+  --textSecondary: #a1a1aa;
+  --card: #1f1f23;
+  --border: #30303a;
+  --inputBg: #26262c;
+  --accentYellow: #facc15;
+  --accentPink: #f9a8d4;
+  --accentBlue: #4f8cff;
+}
+
+/* LIGHT THEME */
+body.light {
+  --bg: #f5f0e6;           /* beige */
+  --textPrimary: #111115;
+  --textSecondary: #4b5563;
+  --card: #ffffff;
+  --border: #e2d8c5;
+  --inputBg: #ffffff;
+}
+
+/* apply variables */
+
+body {
+  background-color: var(--bg);
+  color: var(--textPrimary);
+}
+
+/* used on <main> */
+.bg-app {
+  background-color: var(--bg);
+}
+
+/* card + borders come from vars (used already in CreatePost & Home) */
+.bg-card {
+  background-color: var(--card);
+}
+
+.border-borderColor {
+  border-color: var(--border);
+}
+
+.bg-inputBg {
+  background-color: var(--inputBg);
+}
+
+/* text helpers */
+.text-textPrimary {
+  color: var(--textPrimary);
+}
+
+.text-textSecondary {
+  color: var(--textSecondary);
+}
+
+/* accent backgrounds */
+.bg-accentYellow {
+  background-color: var(--accentYellow);
+}
+
+.bg-accentPink {
+  background-color: var(--accentPink);
+}
+
+.bg-accentBlue {
+  background-color: var(--accentBlue);
+}

@@ -1,37 +1,68 @@
+/* eslint-disable linebreak-style */
 import express from 'express';
-import * as dotenv from 'dotenv';
-import { Configuration, OpenAIApi } from 'openai';
+import * as dotenv from "dotenv";
+import fetch from "node-fetch";
 
 dotenv.config();
 
 const router = express.Router();
 
-const configuration = new Configuration({
-  apiKey: process.env.OPENAI_API_KEY,
+router.get("/", (req, res) => {
+  res.status(200).json({ message: "Hello from HF Router!" });
 });
 
-const openai = new OpenAIApi(configuration);
+// NEW 100% working model
+const HF_URL =
+  "https://router.huggingface.co/hf-inference/models/stabilityai/stable-diffusion-xl-base-1.0";
 
-router.route('/').get((req, res) => {
-  res.status(200).json({ message: 'Hello from DALL-E!' });
-});
-
-router.route('/').post(async (req, res) => {
+router.post("/", async (req, res) => {
   try {
     const { prompt } = req.body;
 
-    const aiResponse = await openai.createImage({
-      prompt,
-      n: 1,
-      size: '1024x1024',
-      response_format: 'b64_json',
+    if (!prompt) {
+      return res.status(400).json({ error: "Prompt is required" });
+    }
+
+    const response = await fetch(HF_URL, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.HF_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        inputs: prompt,
+        parameters: {},
+        options: { wait_for_model: true },
+      }),
     });
 
-    const image = aiResponse.data.data[0].b64_json;
-    res.status(200).json({ photo: image });
-  } catch (error) {
-    console.error(error);
-    res.status(500).send(error?.response.data.error.message || 'Something went wrong');
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.log(
+        "HF API ERROR:",
+        response.status,
+        errorText.substring(0, 200)
+      );
+      return res.status(500).json({
+        error: "HF generation failed",
+        details: errorText,
+      });
+    }
+
+    // HF returns raw image
+    const arrayBuffer = await response.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    const base64Img = buffer.toString("base64");
+
+    return res.status(200).json({
+      photo: `data:image/png;base64,${base64Img}`,
+    });
+  } catch (err) {
+    console.error("SERVER ERROR:", err);
+    return res.status(500).json({
+      error: "Server crashed",
+      details: err.message,
+    });
   }
 });
 
